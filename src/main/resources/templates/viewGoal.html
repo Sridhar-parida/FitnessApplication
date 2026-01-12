@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Goals</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #fff;
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        .card-header {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 25px 25px 0 0;
+            padding: 20px;
+            margin: -20px -20px 20px -20px;
+        }
+        .btn-custom {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            border-radius: 12px;
+            font-weight: 500;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            margin-right: 5px;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, #2575fc, #6a11cb);
+            color: white;
+        }
+        .btn-secondary {
+            border-radius: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: center;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 8px;
+        }
+        tr:hover {
+            background-color: rgba(106,17,203,0.1);
+        }
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .actions a {
+            margin: 0 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        Fitness Goals
+    </div>
+
+    <div class="top-actions">
+        <a th:href="@{/createGoal}" class="btn btn-custom">➕ Add New Goal</a>
+        <a th:href="@{/}" class="btn btn-secondary">🏠 Back to Home</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Duration (days)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="goal : ${goals}">
+                    <td th:text="${goal.id}"></td>
+                    <td th:text="${goal.type}"></td>
+                    <td th:text="${goal.duration}"></td>
+                    <td class="actions">
+                        <a th:href="@{/editGoal/{id}(id=${goal.id})}" class="btn btn-custom">Edit</a>
+                        <a th:href="@{/deleteGoal/{id}(id=${goal.id})}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
